@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ['drive.google.com','i.pravatar.cc'], // Add your image source domains here
+    domains: ['drive.google.com', 'i.pravatar.cc'], // Add your image source domains here
   },
   webpack(config) {
     // Grab the existing rule that handles SVG imports
@@ -32,13 +32,20 @@ const nextConfig = {
   },
 
   // Adding domains for next/image
-  
 
   async rewrites() {
     return [
       {
         source: '/api/:path*',
         destination: 'https://sdofficial-r1zr.onrender.com/api/:path*', // Proxy to Express server
+      },
+      {
+        source: '/billing',
+        destination: 'https://siddhivinayak-billing.vercel.app/',
+      },
+      {
+        source: '/billing/:path*',
+        destination: 'https://siddhivinayak-billing.vercel.app/:path*',
       },
     ];
   },
