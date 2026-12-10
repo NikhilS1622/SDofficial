@@ -40,11 +40,11 @@ const nextConfig = {
         destination: 'https://sdofficial-r1zr.onrender.com/api/:path*', // Proxy to Express server
       },
       {
-        source: '/billing',
+        source: '/office',
         destination: 'https://siddhivinayak-billing.vercel.app/',
       },
       {
-        source: '/billing/:path*',
+        source: '/office/:path*',
         destination: 'https://siddhivinayak-billing.vercel.app/:path*',
       },
     ];
